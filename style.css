@@ -822,8 +822,9 @@ h3 {
 .site-footer {
     background: var(--primary-color);
     color: white;
-    padding: 60px 5% 30px;
+    padding: 40px 0;
     margin-top: 80px;
+
 }
 
 .footer-content {
@@ -852,6 +853,8 @@ h3 {
     opacity: 0.9;
     line-height: 1.6;
 }
+
+
 
 .social-links {
     display: flex;
@@ -1115,4 +1118,231 @@ button:focus {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary-color);
+}
+
+/* === CORRECTION 1 === 
+ * Ajout d'un padding en bas pour que les cartes ne soient pas coupées.
+*/
+.savoir-faire-page {
+  padding-bottom: 80px; 
+}
+
+/* 1. Style de l'introduction (texte) */
+.savoir-faire-page h1,
+.savoir-faire-page h2 {
+  text-align: center; /* On centre les titres */
+  
+  /* === CORRECTION 2 === 
+   * On remet la couleur verte de ton site
+  */
+  color: var(--primary-color);
+}
+
+.savoir-faire-page h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.savoir-faire-page h2 {
+  font-size: 2.5rem;
+  margin-top: 60px; /* Bel espace entre les sections */
+  margin-bottom: 30px;
+}
+
+.intro-histoire p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 800px; /* Améliore la lisibilité */
+  margin: 15px auto; /* Centre les paragraphes */
+  text-align: center;
+}
+
+
+/* 2. Style des cartes-images "La vie à la fromagerie" */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
+  gap: 25px;
+}
+
+.gallery-card {
+  margin: 0; /* Réinitialise le style par défaut de <figure> */
+  border-radius: 15px; /* Utilise le border-radius de ton site */
+  overflow: hidden; /* Important pour que l'image suive les coins arrondis */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  
+  /* L'effet de survol */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 250px; /* Hauteur fixe pour un bel alignement */
+  object-fit: cover; /* Assure que l'image remplit l'espace */
+  display: block;
+}
+
+.gallery-card figcaption {
+  padding: 20px 25px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  
+  /* === CORRECTION 3 === 
+   * On met aussi le vert sur les titres des cartes-images
+  */
+  color: var(--primary-color);
+}
+
+/* Effet de survol pour les cartes-images */
+.gallery-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 3. Style des cartes "Engagements" */
+/* * NOTE : Ce code est (ou devrait être) identique 
+ * à celui de ton autre page pour garder la cohérence ! 
+*/
+.engagements-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: left;
+}
+
+.engagement-card {
+  background-color: #F9F9F9;
+  border: 1px solid #EEEEEE;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.engagement-card h3 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  /* On s'assure que ces titres aussi sont verts */
+  color: var(--primary-color); 
+}
+
+.engagement-card p {
+    color: var(--text-light); /* J'ajoute la couleur du texte léger */
+}
+
+.engagement-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  /* J'utilise la couleur orange/jaune de ton site (à vérifier) */
+  /* Si tu préfères le vert : border-color: var(--secondary-color); */
+  border-color: #f3b95f; 
+}
+
+
+/* 4. Rendre le tout responsive sur mobile */
+@media (max-width: 768px) {
+  /* On empile les cartes sur mobile */
+  .gallery-container,
+  .engagements-container {
+    grid-template-columns: 1fr;
+  }
+
+  .savoir-faire-page h1 { font-size: 2.2rem; }
+  .savoir-faire-page h2 { font-size: 1.8rem; }
+}
+/*
+ * =========================================
+ * STYLE PAGE CONTACT (Formulaire)
+ * =========================================
+ */
+
+/* Le conteneur principal du formulaire */
+.contact-form {
+  /* On utilise le style "carte" de votre site */
+  background: var(--card-bg-color);
+  padding: 30px 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  
+  /* On le centre sur la page */
+  max-width: 700px;
+  margin: 60px auto; /* 60px d'espace en haut/bas, centré auto */
+}
+
+/* Le titre "Formulaire de Contact" */
+.contact-form h2 {
+  font-family: var(--font-headings); /* Police des titres du site */
+  color: var(--primary-color); /* Couleur verte principale */
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5em; /* Assure la cohérence */
+}
+
+/* Les étiquettes (Labels : "Votre Nom", "Votre Email"...) */
+.contact-form label {
+  display: block; /* Met le label sur sa propre ligne */
+  font-family: var(--font-body);
+  font-weight: 600; /* Un peu plus gras */
+  color: var(--text-color);
+  margin-bottom: 8px; /* Espace entre le label et le champ */
+}
+
+/* Les champs de saisie (input et textarea) */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%; /* Prend toute la largeur */
+  padding: 12px 15px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-color);
+  background-color: var(--bg-color); /* Fond gris clair */
+  border: 1px solid #ddd; /* Bordure discrète */
+  border-radius: 8px; /* Bords arrondis légers */
+  margin-bottom: 20px; /* Espace entre chaque groupe (label+input) */
+  transition: var(--transition-smooth); /* Animation fluide */
+}
+
+/* Style du champ quand on clique dessus (focus) */
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+  outline: none; /* Supprime l'outline par défaut */
+  border-color: var(--primary-color); /* La bordure devient verte */
+  
+  /* On ajoute un "halo" vert clair, comme sur votre site */
+  box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1); 
+}
+
+/* Le bouton "Envoyer" */
+.contact-form button[type="submit"] {
+  /* On réutilise le style de .btn et .btn-primary de votre site */
+  display: block;
+  width: 100%; /* Le bouton prend toute la largeur */
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px; /* Style "pilule" */
+  font-weight: 600;
+  font-size: 1.1em;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: var(--transition); /* Animation "rebond" du thème */
+  text-decoration: none;
+  text-align: center;
+  
+  background: var(--gradient); /* Le dégradé principal du site */
+  color: white;
+  box-shadow: 0 10px 20px rgba(44, 95, 45, 0.3); /* Ombre assortie */
+  
+  margin-top: 10px; /* Espace après le champ "message" */
+}
+
+/* Effet de survol du bouton */
+.contact-form button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(44, 95, 45, 0.4);
 }
